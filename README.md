@@ -11,8 +11,8 @@ Agent configurations, skills, and guidelines for consistent AI-assisted developm
 - **commands/** — Custom commands for agent workflows (e.g., `gen-commit-msg` for generating conventional commits)
 - **rules/** — Behavioral guidelines and standards for agents (personality, workflow discipline, coding practices)
 - **skills/** — Authored agent skills (e.g., `no-co-author`), installed via `install-skills.sh`
-- **skills.manifest.json** — Catalog of authored and upstream skills with pinned commits and group tags; consumed by `install-skills.sh`
-- **install-skills.sh** — Installs skills into a project's `.agents/skills/`; supports `--group` filtering, `--list`, `--dry-run`
+- **skills.manifest.json** — Catalog of authored and upstream skills with pinned commits and tags; consumed by `install-skills.sh`
+- **install-skills.sh** — Installs skills into a project's `.agents/skills/`; supports `--tag` filtering, `--list`, `--dry-run`
 - **install-rules.sh** — Injects `rules/` into a project's `AGENTS.md` as a managed block
 
 ### `eslint/`

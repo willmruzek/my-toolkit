@@ -6,11 +6,11 @@
 # via the skills CLI at their pinned commits (needs network).
 #
 # Usage:
-#   install-skills.sh [--group NAME]... [--list] [--dry-run]
+#   install-skills.sh [--tag NAME]... [--list] [--dry-run]
 #
-#   --group NAME   Install only skills in this group (repeatable);
-#                  without --group, installs everything
-#   --list         Show skills and their groups, then exit
+#   --tag NAME     Install only skills with this tag (repeatable);
+#                  without --tag, installs everything
+#   --list         Show skills and their tags, then exit
 #   --dry-run      Show what would be installed without doing it
 
 set -euo pipefail
@@ -26,7 +26,7 @@ DRY_RUN=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --group) SELECTED+=("$2"); shift 2 ;;
+    --tag) SELECTED+=("$2"); shift 2 ;;
     --list) LIST=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
@@ -34,16 +34,16 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# Emit one line per skill: name \t source \t comma-separated groups
+# Emit one line per skill: name \t source \t comma-separated tags
 rows="$(python3 -c "
 import json, sys
 for s in json.load(open('$MANIFEST'))['skills']:
-    print('\t'.join([s['name'], s['source'], ','.join(s.get('groups', []))]))
+    print('\t'.join([s['name'], s['source'], ','.join(s.get('tags', []))]))
 ")"
 
 if [[ $LIST -eq 1 ]]; then
-  printf '%s\n' "$rows" | while IFS=$'\t' read -r name source groups; do
-    printf '%-35s %-12s %s\n' "$name" "[${groups:-none}]" "$source"
+  printf '%s\n' "$rows" | while IFS=$'\t' read -r name source tags; do
+    printf '%-35s %-12s %s\n' "$name" "[${tags:-none}]" "$source"
   done
   exit 0
 fi
@@ -57,17 +57,17 @@ skills_cli() {
 
 wanted() {
   [[ ${#SELECTED[@]} -eq 0 ]] && return 0
-  local groups_csv="$1" g
+  local tags_csv="$1" g
   for g in "${SELECTED[@]}"; do
-    [[ ",$groups_csv," == *",$g,"* ]] && return 0
+    [[ ",$tags_csv," == *",$g,"* ]] && return 0
   done
   return 1
 }
 
 installed=0
 FAILED=()
-while IFS=$'\t' read -r name source groups_csv; do
-  if ! wanted "$groups_csv"; then continue; fi
+while IFS=$'\t' read -r name source tags_csv; do
+  if ! wanted "$tags_csv"; then continue; fi
 
   if [[ "$source" == "self" ]]; then
     if [[ $DRY_RUN -eq 1 ]]; then echo "would copy  $name (self → $TARGET_DIR)"; continue; fi
