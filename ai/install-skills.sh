@@ -65,21 +65,36 @@ wanted() {
 }
 
 installed=0
+FAILED=()
 while IFS=$'\t' read -r name source groups_csv; do
   if ! wanted "$groups_csv"; then continue; fi
 
   if [[ "$source" == "self" ]]; then
     if [[ $DRY_RUN -eq 1 ]]; then echo "would copy  $name (self → $TARGET_DIR)"; continue; fi
+    if [[ ! -d "$SELF_DIR/$name" ]]; then
+      echo "FAILED    $name (not found in $SELF_DIR)" >&2
+      FAILED+=("$name")
+      continue
+    fi
     mkdir -p "$TARGET_DIR"
     rm -rf "$TARGET_DIR/$name"
     cp -R "$SELF_DIR/$name" "$TARGET_DIR/$name"
     echo "copied    $name"
   else
     if [[ $DRY_RUN -eq 1 ]]; then echo "would add   $name ($source)"; continue; fi
-    skills_cli add "$source" --skill "$name" --copy --yes
+    if ! skills_cli add "$source" --skill "$name" --copy --yes; then
+      echo "FAILED    $name ($source)" >&2
+      FAILED+=("$name")
+      continue
+    fi
     echo "added     $name"
   fi
   installed=$((installed + 1))
 done <<< "$rows"
 
-[[ $DRY_RUN -eq 1 ]] || echo "Installed $installed skill(s)"
+[[ $DRY_RUN -eq 1 ]] && exit 0
+echo "Installed $installed skill(s)"
+if [[ ${#FAILED[@]} -gt 0 ]]; then
+  echo "Failed: ${FAILED[*]}" >&2
+  exit 1
+fi
