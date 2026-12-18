@@ -13,11 +13,6 @@
       "tags": ["writing"]
     },
     {
-      "name": "context7-mcp",
-      "source": "upstash/context7@1c081df0b6919859546d763045322db9f67244e7",
-      "tags": ["docs"]
-    },
-    {
       "name": "vercel-composition-patterns",
       "source": "vercel-labs/agent-skills@b9c8ee0643d87d3c5a953d1e22382ff2ead39229",
       "tags": ["react", "ts"]
@@ -96,16 +91,6 @@
       "name": "skill-creator",
       "source": "anthropics/skills@f458cee31a7577a47ba0c9a101976fa599385174",
       "tags": ["meta"]
-    },
-    {
-      "name": "tanstack-ai",
-      "source": "TanStack/ai@f7e7cce8f2d543a7480b626b7985417e054bfd8d",
-      "tags": ["ai", "ts"]
-    },
-    {
-      "name": "tanstack-ai-migration",
-      "source": "TanStack/ai@f7e7cce8f2d543a7480b626b7985417e054bfd8d",
-      "tags": ["ai", "ts"]
     },
     {
       "name": "tdd",
