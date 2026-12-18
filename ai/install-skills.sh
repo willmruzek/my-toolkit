@@ -82,7 +82,8 @@ while IFS=$'\t' read -r name source tags_csv; do
     echo "copied    $name"
   else
     if [[ $DRY_RUN -eq 1 ]]; then echo "would add   $name ($source)"; continue; fi
-    if ! skills_cli add "$source" --skill "$name" --copy --yes; then
+    # Keep the CLI from consuming the remaining manifest rows on stdin.
+    if ! skills_cli add "$source" --skill "$name" --copy --yes </dev/null; then
       echo "FAILED    $name ($source)" >&2
       FAILED+=("$name")
       continue

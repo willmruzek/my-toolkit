@@ -2,26 +2,125 @@
   "version": 1,
   "skills": [
     { "name": "no-co-author", "source": "self", "tags": ["git"] },
-    { "name": "agent-browser", "source": "vercel-labs/agent-browser@82eadcee41240b1c8477870f846bc8528e77a8a6", "tags": ["testing", "browser"] },
-    { "name": "caveman", "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a", "tags": ["writing"] },
-    { "name": "vercel-composition-patterns", "source": "vercel-labs/agent-skills@b9c8ee0643d87d3c5a953d1e22382ff2ead39229", "tags": ["react", "ts"] },
-    { "name": "conventional-commits", "source": "BbgnsurfTech/claude-skills-collection@01d3fafeca1133f841956b8b90b939fee92d71e7", "tags": ["git"] },
-    { "name": "diagnose", "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a", "tags": ["debugging"] },
-    { "name": "find-skills", "source": "vercel-labs/skills@df0579f85cb8a360473c921e1343359006100d3c", "tags": ["meta"] },
-    { "name": "frontend-design", "source": "anthropics/skills@f458cee31a7577a47ba0c9a101976fa599385174", "tags": ["frontend", "design"] },
-    { "name": "github-actions-docs", "source": "xixu-me/skills@15caf2fcb09614749c8a4666d577021fe00712cc", "tags": ["ci"] },
-    { "name": "grill-me", "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a", "tags": ["planning"] },
-    { "name": "grill-with-docs", "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a", "tags": ["planning"] },
-    { "name": "handoff", "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a", "tags": ["workflow"] },
-    { "name": "improve-codebase-architecture", "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a", "tags": ["refactoring", "architecture"] },
-    { "name": "next-best-practices", "source": "vercel-labs/next-skills@dc1de9caf7612d73f56a8dec3cb1bd6c9ec096b9", "tags": ["react", "next", "ts"] },
-    { "name": "vercel-react-best-practices", "source": "vercel-labs/agent-skills@b9c8ee0643d87d3c5a953d1e22382ff2ead39229", "tags": ["react", "ts"] },
-    { "name": "vercel-react-native-skills", "source": "vercel-labs/agent-skills@b9c8ee0643d87d3c5a953d1e22382ff2ead39229", "tags": ["react-native", "ts"] },
-    { "name": "seo-audit", "source": "coreyhaines31/marketingskills@906c2fb28e471c5b1d149d4159ec5ddb40b7c364", "tags": ["seo"] },
-    { "name": "shadcn", "source": "shadcn/ui@8ca30ed32cc1d8971bc0902ccf3b14abe71abbb9", "tags": ["react", "frontend"] },
-    { "name": "skill-creator", "source": "anthropics/skills@f458cee31a7577a47ba0c9a101976fa599385174", "tags": ["meta"] },
-    { "name": "tdd", "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a", "tags": ["testing"] },
-    { "name": "web-design-guidelines", "source": "vercel-labs/agent-skills@b9c8ee0643d87d3c5a953d1e22382ff2ead39229", "tags": ["frontend", "design"] },
-    { "name": "zoom-out", "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a", "tags": ["architecture"] }
+    {
+      "name": "agent-browser",
+      "source": "vercel-labs/agent-browser@82eadcee41240b1c8477870f846bc8528e77a8a6",
+      "tags": ["testing", "browser"]
+    },
+    {
+      "name": "caveman",
+      "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a",
+      "tags": ["writing"]
+    },
+    {
+      "name": "context7-mcp",
+      "source": "upstash/context7@1c081df0b6919859546d763045322db9f67244e7",
+      "tags": ["docs"]
+    },
+    {
+      "name": "vercel-composition-patterns",
+      "source": "vercel-labs/agent-skills@b9c8ee0643d87d3c5a953d1e22382ff2ead39229",
+      "tags": ["react", "ts"]
+    },
+    {
+      "name": "conventional-commits",
+      "source": "BbgnsurfTech/claude-skills-collection@01d3fafeca1133f841956b8b90b939fee92d71e7",
+      "tags": ["git"]
+    },
+    {
+      "name": "diagnose",
+      "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a",
+      "tags": ["debugging"]
+    },
+    {
+      "name": "find-skills",
+      "source": "vercel-labs/skills@df0579f85cb8a360473c921e1343359006100d3c",
+      "tags": ["meta"]
+    },
+    {
+      "name": "frontend-design",
+      "source": "anthropics/skills@f458cee31a7577a47ba0c9a101976fa599385174",
+      "tags": ["frontend", "design"]
+    },
+    {
+      "name": "github-actions-docs",
+      "source": "xixu-me/skills@15caf2fcb09614749c8a4666d577021fe00712cc",
+      "tags": ["ci"]
+    },
+    {
+      "name": "grill-me",
+      "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a",
+      "tags": ["planning"]
+    },
+    {
+      "name": "grill-with-docs",
+      "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a",
+      "tags": ["planning"]
+    },
+    {
+      "name": "handoff",
+      "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a",
+      "tags": ["workflow"]
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a",
+      "tags": ["refactoring", "architecture"]
+    },
+    {
+      "name": "next-best-practices",
+      "source": "vercel-labs/next-skills@dc1de9caf7612d73f56a8dec3cb1bd6c9ec096b9",
+      "tags": ["react", "next", "ts"]
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "source": "vercel-labs/agent-skills@b9c8ee0643d87d3c5a953d1e22382ff2ead39229",
+      "tags": ["react", "ts"]
+    },
+    {
+      "name": "vercel-react-native-skills",
+      "source": "vercel-labs/agent-skills@b9c8ee0643d87d3c5a953d1e22382ff2ead39229",
+      "tags": ["react-native", "ts"]
+    },
+    {
+      "name": "seo-audit",
+      "source": "coreyhaines31/marketingskills@906c2fb28e471c5b1d149d4159ec5ddb40b7c364",
+      "tags": ["seo"]
+    },
+    {
+      "name": "shadcn",
+      "source": "shadcn/ui@8ca30ed32cc1d8971bc0902ccf3b14abe71abbb9",
+      "tags": ["react", "frontend"]
+    },
+    {
+      "name": "skill-creator",
+      "source": "anthropics/skills@f458cee31a7577a47ba0c9a101976fa599385174",
+      "tags": ["meta"]
+    },
+    {
+      "name": "tanstack-ai",
+      "source": "TanStack/ai@f7e7cce8f2d543a7480b626b7985417e054bfd8d",
+      "tags": ["ai", "ts"]
+    },
+    {
+      "name": "tanstack-ai-migration",
+      "source": "TanStack/ai@f7e7cce8f2d543a7480b626b7985417e054bfd8d",
+      "tags": ["ai", "ts"]
+    },
+    {
+      "name": "tdd",
+      "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a",
+      "tags": ["testing"]
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "vercel-labs/agent-skills@b9c8ee0643d87d3c5a953d1e22382ff2ead39229",
+      "tags": ["frontend", "design"]
+    },
+    {
+      "name": "zoom-out",
+      "source": "mattpocock/skills@9f2e0bd0ea776eb6372eb81fa8a4a47814a8404a",
+      "tags": ["architecture"]
+    }
   ]
 }
